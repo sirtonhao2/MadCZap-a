@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Controller\Component\SessaoComponent;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+
+final class ListarSessoesController extends AppController
+{
+    public function __construct(private readonly SessaoComponent $sessoes)
+    {
+    }
+
+    public function __invoke(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    {
+        return $this->json($response, ['sessoes' => array_map(fn(array $dados) => $this->urls($request, $dados), $this->sessoes->listar())]);
+    }
+}

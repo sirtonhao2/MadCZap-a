@@ -1,0 +1,15 @@
+/vendor/
+/logs/
+/storage/
+# Também protege os nomes de runtime quando APP_STORAGE aponta para outra pasta.
+api.sqlite*
+state.sqlite*
+api.token*
+api.lock
+connection.lock
+parar-[0-9]*-[0-9]*
+/.env
+/.env.*
+!/.env.example
+/resources/php/linux/swoole-cli-v6.3.2-linux-x64
+/resources/php/linux/swoole-cli-v6.3.2-linux-arm64
